@@ -9,5 +9,5 @@ rm -rf "$R/work/$n" "$R/work/$n".*; mkdir -p "$R/work/$n"
 export NR_DATA_DIR="$R/work/userdata"
 K='HKCU\Software\Konfa Games\Despotism3k'
 MSYS_NO_PATHCONV=1 reg export "$K" "$R/work/prefs-before.reg" /y >/dev/null
-cd "$R/game/steam" && py -3 "$R/tools/hiddenrun.py" --secs $secs --out "$R/work/$n" -- "$R/game/steam/Despotism3k.exe" -logFile "$R/work/$n.player.log" -screen-fullscreen 0 -screen-width 1280 -screen-height 720
+cd "$R/game/steam" && py -3 "$R/tools/hiddenrun.py" --secs $secs --out "$R/work/$n" -- "$R/game/steam/Despotism3k.exe" -logFile "$R/work/$n.player.log" -force-d3d11 -screen-fullscreen 0 -screen-width 1280 -screen-height 720
 MSYS_NO_PATHCONV=1 reg delete "$K" /f >/dev/null 2>&1; MSYS_NO_PATHCONV=1 reg import "$R/work/prefs-before.reg" >/dev/null 2>&1

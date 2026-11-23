@@ -49,6 +49,7 @@ save and the simulation runs (feeding, deaths, food).
 |---|---|
 | Methods lifted to C | 178,311 of 178,357 (the rest are Mono.Posix and socket P/Invokes) |
 | How far it plays | in game from Continue: devices, humans, timer, feeding |
+| Retest 2026-11-22 | rebuilt on netrecomp `unity2018` 838b51a (BATTLETECH runtime fixes merged): Continue loads the save, sim runs ([screenshot](docs/screenshots/in-game-unity2018-merge.png)) |
 | Input | keyboard works; mouse clicks not yet under scripted input (Unity 2018 reads buttons through raw input) |
 
 ## Screenshots
