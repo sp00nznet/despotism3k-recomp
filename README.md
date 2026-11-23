@@ -1,69 +1,80 @@
-# Despotism 3k: static recompilation
+# Despotism 3k — Static Recompilation
 
-Despotism 3k (Konfa Games, 2019, Unity 2018.4) recompiled with
-[netrecomp](../netrecomp): all of the game's C# (and Unity's managed side and the
-4.x class library) is compiled ahead of time to native x64 code, and Unity's
-player runs it through a drop-in `mono-2.0-bdwgc.dll` instead of mono's JIT.
+Static recompilation of **Despotism 3k** (Konfa Games, 2019; Unity 2018.4,
+64-bit, mono 4.x). All of the game's C#, Unity's managed side and the 4.x class
+library are compiled ahead of time to native x64 code, and Unity's player runs
+it through a drop-in `mono-2.0-bdwgc.dll` instead of mono's JIT. It builds on
+[netrecomp](https://github.com/sp00nznet/netrecomp), branch `unity2018`, not
+pcrecomp: it runs the game's own code, recompiled. It is the first newer-Unity
+(2017-2019, 64-bit) title on netrecomp.
 
-It's the first newer-Unity (2017-2019, 64-bit, mono 4.x profile) title on
-netrecomp. The runtime work lives on netrecomp's `unity2018` branch.
+![In game](docs/screenshots/in-game.png)
 
-**Generated source is not distributed, and neither is any game data.** You supply
-your own copy; the recompiler runs on your machine and writes into gitignored folders.
+## What it adds
+
+- **A recompiled `mono-2.0-bdwgc.dll`**: the game's managed code runs as native code, with no JIT.
+- **An opt-in QoL mod** (`--qol`): an economy about 15-20% gentler (power
+  drain, health drain, food production, starting food, upgrade costs),
+  frame-rate-independent arrow-key scrolling, and shorter key repeat and
+  tooltip delays. Every change has a switch, and `qol.ini` next to the exe
+  overrides any value. Saves made in either build load in the other. With the
+  balance changes on, achievements are off, the same rule the game applies to
+  its own Easy mode ([docs/qol.md](docs/qol.md)).
+
+## Getting Started
+
+You need **your own copy**: the Steam build of *Despotism 3k*. Nothing from the
+game is in this repository; everything is built on your machine from your
+copy, into gitignored folders.
+
+1. Put netrecomp's `unity2018` branch next to this repo.
+2. Run `py -3 tools\setup.py` (or `--qol` for the mod). It copies the game to
+   `game\steam\`, recompiles it and installs the result into the copy; your
+   install is never touched.
+3. Run **`Play Despotism 3k.cmd`** with the Steam client running.
+
+**Testing never touches your profile:** test runs go through `tools/run.sh`
+only, on a hidden desktop, with saves in `work\userdata` and the PlayerPrefs
+key put back afterwards.
+
+Prerequisites, setup details and test runs are in
+**[docs/building.md](docs/building.md)**.
 
 ## Status
 
-**pre-alpha. In game: main menu, chip select, credits, Continue loads a save and the
-simulation runs (feeding, deaths, food).**
+**Pre-alpha. In game:** main menu, chip select, credits, and Continue loads a
+save and the simulation runs (feeding, deaths, food).
 
-| Step | Steam 1.2.19 |
+| | Steam 1.2.19 |
 |---|---|
-| Managed code lifted to C | 178311/178357 methods (the rest are Mono.Posix/socket P/Invokes) |
-| `mono-2.0-bdwgc.dll` links and UnityPlayer.dll loads it | yes |
-| Main menu, post-processing, keyboard navigation | yes |
-| In game (Continue) | yes: devices, humans, timer, feeding |
-| Mouse clicks | not yet under scripted input (Unity 2018 reads buttons through raw input); keyboard works |
+| Methods lifted to C | 178,311 of 178,357 (the rest are Mono.Posix and socket P/Invokes) |
+| How far it plays | in game from Continue: devices, humans, timer, feeding |
+| Input | keyboard works; mouse clicks not yet under scripted input (Unity 2018 reads buttons through raw input) |
 
-![Main menu](docs/screenshots/main-menu.png)
-![In game](docs/screenshots/in-game.png)
-![After a feeding](docs/screenshots/in-game-after-feeding.png)
+## Screenshots
 
-## Getting started
+| | |
+|---|---|
+| ![Main menu](docs/screenshots/main-menu.png) | ![Chip select](docs/screenshots/select-chip.png) |
+| ![After a feeding](docs/screenshots/in-game-after-feeding.png) | ![Credits](docs/screenshots/credits.png) |
 
-Prerequisites: Python 3.10+, .NET 8 SDK, Visual Studio 2022 C++ build tools, LLVM 18+
-(clang-cl), and netrecomp's `unity2018` branch next to this repo (or `--netrecomp <dir>`).
+## Documentation
 
-```
-py -3 tools\setup.py                 faithful build
-py -3 tools\setup.py --qol           with the opt-in QoL mod (docs/qol.md)
-```
+- [docs/building.md](docs/building.md): prerequisites, setup, test runs without touching your profile
+- [docs/qol.md](docs/qol.md): the QoL mod, its switches and the original values
 
-Setup finds the game in your Steam libraries, copies it to `game\steam\` (your install
-is never touched), recompiles, compiles `mono-2.0-bdwgc.dll` (20-40 minutes the first
-time) and installs it into the copy (the original is kept as `.orig`). Run
-`Play Despotism 3k.cmd` with the Steam client running.
+## Related
 
-The game quits when `steam_appid.txt` exists, so the launcher sets `SteamAppId`
-instead, which steam_api treats the same way.
-
-## The QoL mod (opt-in)
-
-`--qol` compiles `mod\*.cs` and hooks it into the game at lift time with netrecomp's
-`--mod` (`[Replace]`/`[Postfix]` on game methods). It makes the economy about 15-20%
-gentler (power drain, health drain, food production, starting food, upgrade costs),
-makes arrow-key map scrolling frame-rate independent, shortens key repeat and tooltip
-delays. Every change has a switch; `qol.ini` next to the exe overrides any value.
-Saves made in either build load in the other. With the balance changes on,
-achievements are off, the same rule the game applies to its own Easy mode.
-Details, original values and rejected ideas: [docs/qol.md](docs/qol.md).
-
-## Testing without touching your profile
-
-`tools/run.sh NAME SECS [SHOT,SECS...]` runs the copy on a hidden desktop, muted
-(`NR_MUTE`), with in-engine screenshots (`NR_SHOT`), saves redirected to
-`work\userdata` (`NR_DATA_DIR`) and the PlayerPrefs registry key put back afterwards.
-`NR_INPUT=<file>` plays from a command file (`key VK`, `wait MS`, `move X Y`).
+Other Unity games on netrecomp:
+[BATTLETECH](https://github.com/sp00nznet/battletech-recomp),
+[Wasteland 2](https://github.com/sp00nznet/wasteland2-recomp),
+[Shadowrun Returns](https://github.com/sp00nznet/shadowrun-returns-recomp),
+[Dragonfall](https://github.com/sp00nznet/shadowrun-dragonfall-recomp),
+[Hong Kong](https://github.com/sp00nznet/shadowrun-hongkong-recomp),
+[Chronicles](https://github.com/sp00nznet/shadowrun-chronicles-recomp).
 
 ## License
 
-MIT. Despotism 3k is (c) Konfa Games; nothing from it is in this repo.
+MIT for this repository's own code ([LICENSE](LICENSE)). Despotism 3k is ©
+Konfa Games; none of its files, and nothing generated from them, is in this
+repository.
