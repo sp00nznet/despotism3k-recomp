@@ -49,7 +49,7 @@ save and the simulation runs (feeding, deaths, food).
 |---|---|
 | Methods lifted to C | 178,311 of 178,357 (the rest are Mono.Posix and socket P/Invokes) |
 | How far it plays | in game from Continue: devices, humans, timer, feeding |
-| Retest 2026-11-22 | rebuilt on netrecomp `unity2018` f1fa751 (BATTLETECH and Chronicles runtime fixes merged): Continue loads the save, sim runs ([screenshot](docs/screenshots/in-game-unity2018-merge.png)) |
+| Retest 2026-11-22 | rebuilt on netrecomp `unity2018` 433b70a (BATTLETECH and Chronicles runtime fixes, fail-closed network policy); test runs now have the Steam API off (`NR_NO_STEAM`), so New Game, Campaign 1 is the path (saves are keyed to the Steam ID); the sim runs ([screenshot](docs/screenshots/in-game-unity2018-merge.png)) |
 | Input | keyboard works; mouse clicks not yet under scripted input (Unity 2018 reads buttons through raw input) |
 
 ## Screenshots
