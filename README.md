@@ -47,9 +47,33 @@ machine from your copy, into gitignored folders.
 it runs the copy on a hidden desktop, muted, with the Steam API off, saves in
 `work\userdata` and the PlayerPrefs key put back afterwards.
 
+### The installer
+
+Not offered yet. The installer (recomp-launcher) downloads this repository
+from GitHub as it builds, so it needs the repository to be public;
+`launcher/launcher.json` and the **installer** workflow (run by hand) are
+ready for then. Until then, use the setup script.
+
+### The setup script
+
+1. Download this repository somewhere with 1 GB free.
+2. Double-click **`Setup.cmd`** (`Setup.cmd --qol` builds the opt-in
+   quality-of-life mod in, [docs/qol.md](docs/qol.md)).
+3. Run **`Play Despotism 3k.cmd`** with the Steam client running.
+
+It checks for Python, the .NET 8 SDK, the Visual Studio 2022 C++ build tools,
+LLVM and Git, and asks before installing any of them. It then finds the game
+in your Steam library (`--game <folder>` names it; `--yes` installs what is
+missing without asking), copies it to `game\steam\` (your install is never
+touched), clones netrecomp's `unity2018` branch into `tools\netrecomp` unless
+`..\netrecomp-u18` or `NETRECOMP` has it, recompiles the game and installs the
+result into the copy. A rerun skips finished steps; a failure stops with one
+sentence on what to do, and the details are in `setup.log`.
+
 ### Step by step
 
-1. Put netrecomp's `unity2018` branch next to this repo.
+1. Put netrecomp's `unity2018` branch next to this repo:
+   `git clone -b unity2018 https://github.com/sp00nznet/netrecomp ..\netrecomp-u18`.
 2. Run `py -3 tools\setup.py` (or `py -3 tools\setup.py --qol` for the mod).
    It copies the game to `game\steam\`, recompiles it and installs the result
    into the copy; your install is never touched.

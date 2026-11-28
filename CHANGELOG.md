@@ -7,6 +7,12 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- `Setup.cmd`, around `tools\setup.py`, which now checks the prerequisites and
+  asks before installing any (`--yes`), clones netrecomp's `unity2018` branch
+  when it is not beside the repo, and writes `setup.log`.
+- `launcher/launcher.json` and a hand-run installer workflow for
+  recomp-launcher (a private repo: `workflow_dispatch` only, REPO_RULES
+  section 8).
 - Despotism 3k (Steam 1.2.19; Unity 2018.4, x64) on netrecomp's `unity2018`
   branch: `tools/setup.py` finds the Steam copy, copies it to `game\steam\`,
   lifts it, builds `mono-2.0-bdwgc.dll` (x64), installs it into the copy and
@@ -21,6 +27,7 @@ All notable changes to this project are documented here. The format follows
 - `docs/building.md`: prerequisites, setup and test runs.
 
 ### Changed
+- `tools/run.sh` finds the checkout from its own path; it named one folder.
 - Test runs get their own hidden desktop each time and run with `-force-d3d11`.
 - `tools/run.sh` sets `NR_NO_STEAM`: test runs make no Steam Cloud writes, and
   New Game, Campaign 1 is the tested path.

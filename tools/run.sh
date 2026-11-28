@@ -1,7 +1,7 @@
 #!/bin/sh
 # run.sh NAME SECS [SHOT,SECS,...]: run the work copy on a hidden desktop, muted.
 # Logs and in-engine screenshots land in work/NAME.* and work/NAME/shot_*.png.
-R=G:/recomp/pc/despotism3k-recomp; n=$1; secs=$2
+R=$(cd "$(dirname "$0")/.." && { pwd -W 2>/dev/null || pwd; }); n=$1; secs=$2
 export NR_INPUT="${NR_INPUT:-}" SteamAppId=699920 SteamGameId=699920 NR_MUTE=1 NR_NO_STEAM=1 NR_LOG="$R/work/$n.nr.log" NR_SHOT="${3:-}" NR_SHOT_DIR="$R/work/$n"
 rm -rf "$R/work/$n" "$R/work/$n".*; mkdir -p "$R/work/$n"
 # Keep the player's real data untouched: saves go to work/userdata, and the
