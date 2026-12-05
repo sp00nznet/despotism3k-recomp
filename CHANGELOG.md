@@ -6,13 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-04
+
 ### Added
 - `Setup.cmd`, around `tools\setup.py`, which now checks the prerequisites and
   asks before installing any (`--yes`), clones netrecomp's `unity2018` branch
   when it is not beside the repo, and writes `setup.log`.
 - `launcher/launcher.json` and a hand-run installer workflow for
-  recomp-launcher (a private repo: `workflow_dispatch` only, REPO_RULES
-  section 8).
+  recomp-launcher (it builds on pushes and `v*` tags, and a tag's release carries the installers).
 - Despotism 3k (Steam 1.2.19; Unity 2018.4, x64) on netrecomp's `unity2018`
   branch: `tools/setup.py` finds the Steam copy, copies it to `game\steam\`,
   lifts it, builds `mono-2.0-bdwgc.dll` (x64), installs it into the copy and
