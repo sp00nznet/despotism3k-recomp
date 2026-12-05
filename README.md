@@ -84,7 +84,7 @@ Prerequisites, setup details and test runs are in
 
 ## Status
 
-**No release yet, pre-alpha.** In game: the main menu, chip select, credits,
+**v0.1.0, pre-alpha.** In game: the main menu, chip select, credits,
 and Continue loads a save and the simulation runs (feeding, deaths, food).
 
 | | Steam 1.2.19 |
