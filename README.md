@@ -15,9 +15,8 @@ Unity games on it are
 [BATTLETECH](https://github.com/sp00nznet/battletech-recomp),
 [Wasteland 2](https://github.com/sp00nznet/wasteland2-recomp),
 [Shadowrun Returns](https://github.com/sp00nznet/shadowrun-returns-recomp),
-[Dragonfall](https://github.com/sp00nznet/shadowrun-dragonfall-recomp),
-[Hong Kong](https://github.com/sp00nznet/shadowrun-hongkong-recomp) and
-[Chronicles](https://github.com/sp00nznet/shadowrun-chronicles-recomp).
+[Dragonfall](https://github.com/sp00nznet/shadowrun-dragonfall-recomp) and
+[Hong Kong](https://github.com/sp00nznet/shadowrun-hongkong-recomp).
 
 ![In game](docs/screenshots/in-game.png)
 
@@ -91,7 +90,7 @@ and Continue loads a save and the simulation runs (feeding, deaths, food).
 |---|---|
 | Methods lifted to C | 178,311 of 178,357 (the rest are Mono.Posix and socket P/Invokes) |
 | How far it plays | in game from Continue: devices, humans, timer, feeding |
-| Retest 2026-11-22 | rebuilt on netrecomp `unity2018` 433b70a (BATTLETECH and Chronicles runtime fixes, fail-closed network policy); test runs now have the Steam API off (`NR_NO_STEAM`), so New Game, Campaign 1 is the path (saves are keyed to the Steam ID); the sim runs ([screenshot](docs/screenshots/in-game-unity2018-merge.png)) |
+| Retest 2026-11-22 | rebuilt on netrecomp `unity2018` 433b70a (BATTLETECH runtime fixes, fail-closed network policy); test runs now have the Steam API off (`NR_NO_STEAM`), so New Game, Campaign 1 is the path (saves are keyed to the Steam ID); the sim runs ([screenshot](docs/screenshots/in-game-unity2018-merge.png)) |
 | Input | keyboard works; mouse clicks are not driven by scripted input (Unity 2018 reads buttons through raw input) |
 
 [ROADMAP.md](ROADMAP.md) is what comes next.
